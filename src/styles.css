@@ -161,7 +161,9 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     font-family: var(--font-sans);
     font-weight: 600;
     letter-spacing: -0.02em;
@@ -181,7 +183,12 @@
 @utility bg-brand-gradient {
   background-color: #01141b;
   background-image:
-    radial-gradient(120% 100% at 100% 100%, rgba(192, 201, 206, 0.55) 0%, rgba(47, 124, 170, 0.75) 22%, rgba(47, 124, 170, 0) 62%),
+    radial-gradient(
+      120% 100% at 100% 100%,
+      rgba(192, 201, 206, 0.55) 0%,
+      rgba(47, 124, 170, 0.75) 22%,
+      rgba(47, 124, 170, 0) 62%
+    ),
     linear-gradient(100deg, #01141b 0%, #022636 42%, #1c5476 74%, #2f7caa 100%);
 }
 
@@ -206,7 +213,180 @@
 
 /* Printing (invoices): plain white page, no app chrome, real margins. */
 @media print {
-  @page { margin: 16mm; }
-  html, body { background: #ffffff !important; }
-  .invoice-sheet { color: #01141b; }
+  @page {
+    margin: 16mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+  .invoice-sheet {
+    color: #01141b;
+  }
+}
+
+/* Public landing page: Acta palette, photo-led enterprise layout. */
+.acta-landing {
+  --landing-cover-overlay: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--brand) 96%, transparent) 0%,
+    color-mix(in oklab, var(--brand) 88%, transparent) 28%,
+    color-mix(in oklab, var(--brand) 45%, transparent) 65%,
+    color-mix(in oklab, var(--brand) 32%, transparent) 100%
+  );
+}
+.landing-container {
+  width: min(100% - 96px, 1100px);
+  margin-inline: auto;
+}
+.landing-wide {
+  width: min(100% - 96px, 1280px);
+  margin-inline: auto;
+}
+.landing-cover {
+  min-height: 740px;
+  display: flex;
+  flex-direction: column;
+}
+.landing-cover-photo {
+  object-position: center 42%;
+}
+.landing-cover-shade {
+  background: var(--landing-cover-overlay);
+}
+.landing-cover-content {
+  padding-top: 96px;
+  padding-bottom: 100px;
+  flex: 1;
+}
+.landing-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.landing-cover-link {
+  transition: opacity 160ms;
+}
+.landing-cover-link:hover {
+  opacity: 0.7;
+}
+.landing-light-button {
+  background: var(--brand-foreground);
+  color: var(--brand);
+}
+.landing-light-button:hover {
+  background: var(--mist);
+}
+.landing-section {
+  padding-block: 90px;
+}
+.landing-heading {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.acta-landing section[id] {
+  scroll-margin-top: 100px;
+}
+.landing-outcome-art {
+  background-image: radial-gradient(
+    ellipse at 100% 0%,
+    color-mix(in oklab, var(--signal) 13%, transparent),
+    transparent 70%
+  );
+}
+.landing-art-lines span {
+  display: block;
+  height: 7px;
+  border-radius: 10px;
+  background: color-mix(in oklab, var(--signal) 16%, transparent);
+  width: 85%;
+}
+.landing-art-lines span:nth-child(2) {
+  width: 65%;
+}
+.landing-art-lines span:nth-child(3) {
+  width: 75%;
+}
+.landing-outcome-calendar .landing-art-lines {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.landing-outcome-calendar .landing-art-lines span {
+  width: 100%;
+  height: 35px;
+}
+.landing-outcome-team .landing-art-lines {
+  display: flex;
+  gap: 8px;
+}
+.landing-outcome-team .landing-art-lines span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.landing-outcome-billing .landing-art-lines {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 52px;
+}
+.landing-outcome-billing .landing-art-lines span {
+  width: 25%;
+  height: 55%;
+  border-radius: 4px 4px 0 0;
+}
+.landing-outcome-billing .landing-art-lines span:nth-child(2) {
+  height: 75%;
+}
+.landing-outcome-billing .landing-art-lines span:nth-child(3) {
+  height: 100%;
+}
+.landing-cta {
+  background-image: radial-gradient(
+    ellipse at 100% 0%,
+    color-mix(in oklab, var(--signal) 12%, transparent),
+    transparent 60%
+  );
+}
+@media (min-width: 1600px) {
+  .landing-cover {
+    min-height: 800px;
+  }
+}
+@media (max-width: 767px) {
+  .landing-container,
+  .landing-wide {
+    width: calc(100% - 40px);
+  }
+  .landing-cover {
+    min-height: 760px;
+  }
+  .landing-cover-content {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+  .landing-cover-photo {
+    object-position: 62% center;
+  }
+  .acta-landing {
+    --landing-cover-overlay: linear-gradient(
+      90deg,
+      color-mix(in oklab, var(--brand) 94%, transparent),
+      color-mix(in oklab, var(--brand) 72%, transparent)
+    );
+  }
+  .landing-section {
+    padding-block: 64px;
+  }
+  .landing-cover-benefits {
+    column-gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.acta-landing) {
+    scroll-behavior: smooth;
+  }
 }

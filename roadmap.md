@@ -50,3 +50,8 @@
 - [x] Landing page copy no longer promises a client portal.
 - [ ] Client portal.
 - [ ] Payment dates on invoices (reports use the issue date for "paid").
+
+## Landing page redesign
+- [x] Adapt the Vault22 enterprise layout to Acta: full-width still photo, navy opening, outcomes, capabilities, access and FAQs.
+- [x] Verify desktop and phone layouts, navigation, FAQ controls and sign-in links.
+- [ ] App-wide type check remains blocked by existing schema/type mismatches outside the landing page (calendar connections, platform invoices, notification phone number and invoice tax rate); no unrelated schema or business logic changed.
