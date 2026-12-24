@@ -10,154 +10,10 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-      firms: {
-        Row: {
-          billing_cycle: string
-          billing_email: string | null
-          created_at: string
-          custom_price: number | null
-          id: string
-          name: string
-          next_billing_date: string | null
-          notes: string | null
-          plan_id: string | null
-          slug: string
-          status: string
-          trial_ends_at: string | null
-          updated_at: string
-        }
-        Insert: {
-          billing_cycle?: string
-          billing_email?: string | null
-          created_at?: string
-          custom_price?: number | null
-          id?: string
-          name: string
-          next_billing_date?: string | null
-          notes?: string | null
-          plan_id?: string | null
-          slug: string
-          status?: string
-          trial_ends_at?: string | null
-          updated_at?: string
-        }
-        Update: {
-          billing_cycle?: string
-          billing_email?: string | null
-          created_at?: string
-          custom_price?: number | null
-          id?: string
-          name?: string
-          next_billing_date?: string | null
-          notes?: string | null
-          plan_id?: string | null
-          slug?: string
-          status?: string
-          trial_ends_at?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      platform_plans: {
-        Row: {
-          active: boolean
-          annual_price: number | null
-          created_at: string
-          currency: string
-          description: string | null
-          id: string
-          monthly_price: number
-          name: string
-          sort_order: number
-          user_limit: number | null
-        }
-        Insert: {
-          active?: boolean
-          annual_price?: number | null
-          created_at?: string
-          currency?: string
-          description?: string | null
-          id?: string
-          monthly_price: number
-          name: string
-          sort_order?: number
-          user_limit?: number | null
-        }
-        Update: {
-          active?: boolean
-          annual_price?: number | null
-          created_at?: string
-          currency?: string
-          description?: string | null
-          id?: string
-          monthly_price?: number
-          name?: string
-          sort_order?: number
-          user_limit?: number | null
-        }
-        Relationships: []
-      }
-      platform_invoices: {
-        Row: {
-          amount: number
-          created_at: string
-          currency: string
-          description: string
-          due_date: string
-          firm_id: string
-          id: string
-          invoice_number: string
-          issued_on: string
-          notes: string | null
-          paid_on: string | null
-          payment_method: string | null
-          payment_reference: string | null
-          period_end: string | null
-          period_start: string | null
-          status: string
-        }
-        Insert: {
-          amount: number
-          created_at?: string
-          currency?: string
-          description: string
-          due_date: string
-          firm_id: string
-          id?: string
-          invoice_number: string
-          issued_on?: string
-          notes?: string | null
-          paid_on?: string | null
-          payment_method?: string | null
-          payment_reference?: string | null
-          period_end?: string | null
-          period_start?: string | null
-          status?: string
-        }
-        Update: {
-          amount?: number
-          created_at?: string
-          currency?: string
-          description?: string
-          due_date?: string
-          firm_id?: string
-          id?: string
-          invoice_number?: string
-          issued_on?: string
-          notes?: string | null
-          paid_on?: string | null
-          payment_method?: string | null
-          payment_reference?: string | null
-          period_end?: string | null
-          period_start?: string | null
-          status?: string
-        }
-        Relationships: []
-      }
       activity_log: {
         Row: {
           action: string
@@ -165,19 +21,18 @@ export type Database = {
           created_at: string
           entity_id: string
           entity_type: string
-          firm_id: string
           id: string
           matter_id: string | null
           summary: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           changes?: Json | null
           created_at?: string
           entity_id: string
           entity_type: string
-          firm_id?: string
           id?: string
           matter_id?: string | null
           summary?: string | null
@@ -189,7 +44,6 @@ export type Database = {
           created_at?: string
           entity_id?: string
           entity_type?: string
-          firm_id?: string
           id?: string
           matter_id?: string | null
           summary?: string | null
@@ -202,16 +56,15 @@ export type Database = {
           body: string
           created_at: string
           created_by: string | null
-          firm_id: string
           id: string
           matter_id: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           created_at?: string
           created_by?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string | null
           title: string
@@ -220,7 +73,6 @@ export type Database = {
           body?: string
           created_at?: string
           created_by?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string | null
           title?: string
@@ -244,21 +96,19 @@ export type Database = {
       }
       billing_rates: {
         Row: {
-          firm_id: string
           hourly_rate: number
           updated_at: string
           updated_by: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          firm_id?: string
           hourly_rate: number
           updated_at?: string
           updated_by?: string | null
           user_id: string
         }
         Update: {
-          firm_id?: string
           hourly_rate?: number
           updated_at?: string
           updated_by?: string | null
@@ -274,87 +124,13 @@ export type Database = {
           },
         ]
       }
-      calendar_connections: {
-        Row: {
-          access_token: string
-          account_email: string | null
-          calendar_id: string | null
-          created_at: string
-          expires_at: string | null
-          id: string
-          last_error: string | null
-          last_synced_at: string | null
-          provider: string
-          refresh_token: string | null
-          sync_state: string | null
-          user_id: string
-        }
-        Insert: {
-          access_token: string
-          account_email?: string | null
-          calendar_id?: string | null
-          created_at?: string
-          expires_at?: string | null
-          id?: string
-          last_error?: string | null
-          last_synced_at?: string | null
-          provider: string
-          refresh_token?: string | null
-          sync_state?: string | null
-          user_id: string
-        }
-        Update: {
-          access_token?: string
-          account_email?: string | null
-          calendar_id?: string | null
-          created_at?: string
-          expires_at?: string | null
-          id?: string
-          last_error?: string | null
-          last_synced_at?: string | null
-          provider?: string
-          refresh_token?: string | null
-          sync_state?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
-      calendar_event_links: {
-        Row: {
-          connection_id: string
-          event_id: string | null
-          id: string
-          pushed_hash: string | null
-          remote_id: string
-          remote_version: string | null
-          updated_at: string
-        }
-        Insert: {
-          connection_id: string
-          event_id?: string | null
-          id?: string
-          pushed_hash?: string | null
-          remote_id: string
-          remote_version?: string | null
-          updated_at?: string
-        }
-        Update: {
-          connection_id?: string
-          event_id?: string | null
-          id?: string
-          pushed_hash?: string | null
-          remote_id?: string
-          remote_version?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
       calendar_feeds: {
         Row: {
           created_at: string
           token: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           token?: string
@@ -375,41 +151,19 @@ export type Database = {
           },
         ]
       }
-      calendar_oauth_states: {
-        Row: {
-          created_at: string
-          provider: string
-          state: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          provider: string
-          state: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          provider?: string
-          state?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
       client_intake_submissions: {
         Row: {
           created_at: string
           email: string
-          firm_id: string
           id: string
           inquiry_id: string
           name: string
           phone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
-          firm_id?: string
           id?: string
           inquiry_id: string
           name: string
@@ -418,7 +172,6 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string
-          firm_id?: string
           id?: string
           inquiry_id?: string
           name?: string
@@ -440,7 +193,6 @@ export type Database = {
           created_at: string
           created_by: string | null
           email: string | null
-          firm_id: string
           id: string
           id_number: string | null
           name: string
@@ -449,12 +201,12 @@ export type Database = {
           type: Database["public"]["Enums"]["client_type"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
           created_by?: string | null
           email?: string | null
-          firm_id?: string
           id?: string
           id_number?: string | null
           name: string
@@ -468,7 +220,6 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           email?: string | null
-          firm_id?: string
           id?: string
           id_number?: string | null
           name?: string
@@ -479,61 +230,24 @@ export type Database = {
         }
         Relationships: []
       }
-      demo_settings: {
-        Row: {
-          enabled: boolean
-          frontdesk_id: string | null
-          id: number
-          lawyer_id: string | null
-          paralegal_id: string | null
-          partner_id: string | null
-          password: string | null
-          refreshed_at: string | null
-          updated_at: string
-        }
-        Insert: {
-          enabled?: boolean
-          frontdesk_id?: string | null
-          id?: number
-          lawyer_id?: string | null
-          paralegal_id?: string | null
-          partner_id?: string | null
-          password?: string | null
-          refreshed_at?: string | null
-          updated_at?: string
-        }
-        Update: {
-          enabled?: boolean
-          frontdesk_id?: string | null
-          id?: number
-          lawyer_id?: string | null
-          paralegal_id?: string | null
-          partner_id?: string | null
-          password?: string | null
-          refreshed_at?: string | null
-          updated_at?: string
-        }
-        Relationships: []
-      }
       documents: {
         Row: {
           client_id: string | null
           content_type: string | null
           created_at: string
           file_path: string
-          firm_id: string
           id: string
           matter_id: string | null
           name: string
           size_bytes: number | null
           uploaded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           client_id?: string | null
           content_type?: string | null
           created_at?: string
           file_path: string
-          firm_id?: string
           id?: string
           matter_id?: string | null
           name: string
@@ -545,7 +259,6 @@ export type Database = {
           content_type?: string | null
           created_at?: string
           file_path?: string
-          firm_id?: string
           id?: string
           matter_id?: string | null
           name?: string
@@ -576,7 +289,6 @@ export type Database = {
           ends_at: string | null
           entered_by: string | null
           filed_at: string | null
-          firm_id: string
           id: string
           inquiry_id: string | null
           location: string | null
@@ -587,13 +299,13 @@ export type Database = {
           title: string
           type: Database["public"]["Enums"]["event_type"]
         }
+        ComputedFields: never
         Insert: {
           confirmed_by?: string | null
           created_at?: string
           ends_at?: string | null
           entered_by?: string | null
           filed_at?: string | null
-          firm_id?: string
           id?: string
           inquiry_id?: string | null
           location?: string | null
@@ -610,7 +322,6 @@ export type Database = {
           ends_at?: string | null
           entered_by?: string | null
           filed_at?: string | null
-          firm_id?: string
           id?: string
           inquiry_id?: string | null
           location?: string | null
@@ -645,57 +356,6 @@ export type Database = {
           },
         ]
       }
-      firm_settings: {
-        Row: {
-          address: string | null
-          bank_details: string | null
-          email: string | null
-          firm_id: string
-          firm_name: string | null
-          invoice_footer: string | null
-          logo_path: string | null
-          phone: string | null
-          registration_no: string | null
-          updated_at: string
-          updated_by: string | null
-          vat_number: string | null
-          vat_rate: number
-          website: string | null
-        }
-        Insert: {
-          address?: string | null
-          bank_details?: string | null
-          email?: string | null
-          firm_id: string
-          firm_name?: string | null
-          invoice_footer?: string | null
-          logo_path?: string | null
-          phone?: string | null
-          registration_no?: string | null
-          updated_at?: string
-          updated_by?: string | null
-          vat_number?: string | null
-          vat_rate?: number
-          website?: string | null
-        }
-        Update: {
-          address?: string | null
-          bank_details?: string | null
-          email?: string | null
-          firm_id?: string
-          firm_name?: string | null
-          invoice_footer?: string | null
-          logo_path?: string | null
-          phone?: string | null
-          registration_no?: string | null
-          updated_at?: string
-          updated_by?: string | null
-          vat_number?: string | null
-          vat_rate?: number
-          website?: string | null
-        }
-        Relationships: []
-      }
       inquiries: {
         Row: {
           consult_event_id: string | null
@@ -703,7 +363,6 @@ export type Database = {
           contact: string | null
           created_at: string
           decline_reason: string | null
-          firm_id: string
           id: string
           logged_by: string | null
           matter_id: string | null
@@ -719,13 +378,13 @@ export type Database = {
           status: Database["public"]["Enums"]["inquiry_status"]
           summary: string | null
         }
+        ComputedFields: never
         Insert: {
           consult_event_id?: string | null
           consult_with?: string | null
           contact?: string | null
           created_at?: string
           decline_reason?: string | null
-          firm_id?: string
           id?: string
           logged_by?: string | null
           matter_id?: string | null
@@ -747,7 +406,6 @@ export type Database = {
           contact?: string | null
           created_at?: string
           decline_reason?: string | null
-          firm_id?: string
           id?: string
           logged_by?: string | null
           matter_id?: string | null
@@ -771,6 +429,7 @@ export type Database = {
           requests: number
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           requests?: number
@@ -785,17 +444,15 @@ export type Database = {
       }
       invoice_counters: {
         Row: {
-          firm_id: string
           last_number: number
           year: number
         }
+        ComputedFields: never
         Insert: {
-          firm_id: string
           last_number: number
           year: number
         }
         Update: {
-          firm_id?: string
           last_number?: number
           year?: number
         }
@@ -804,15 +461,14 @@ export type Database = {
       invoice_items: {
         Row: {
           description: string
-          firm_id: string
           id: string
           invoice_id: string
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           description: string
-          firm_id?: string
           id?: string
           invoice_id: string
           quantity?: number
@@ -820,7 +476,6 @@ export type Database = {
         }
         Update: {
           description?: string
-          firm_id?: string
           id?: string
           invoice_id?: string
           quantity?: number
@@ -842,42 +497,37 @@ export type Database = {
           created_at: string
           created_by: string | null
           due_date: string
-          firm_id: string
           id: string
           invoice_number: string
           issue_date: string
           matter_id: string
           notes: string | null
           status: Database["public"]["Enums"]["invoice_status"]
-          tax_rate: number | null
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
           created_by?: string | null
           due_date?: string
-          firm_id?: string
           id?: string
           invoice_number: string
           issue_date?: string
           matter_id: string
           notes?: string | null
           status?: Database["public"]["Enums"]["invoice_status"]
-          tax_rate?: number | null
         }
         Update: {
           client_id?: string
           created_at?: string
           created_by?: string | null
           due_date?: string
-          firm_id?: string
           id?: string
           invoice_number?: string
           issue_date?: string
           matter_id?: string
           notes?: string | null
           status?: Database["public"]["Enums"]["invoice_status"]
-          tax_rate?: number | null
         }
         Relationships: [
           {
@@ -906,21 +556,19 @@ export type Database = {
       matter_assignments: {
         Row: {
           created_at: string
-          firm_id: string
           id: string
           matter_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          firm_id?: string
           id?: string
           matter_id: string
           user_id: string
         }
         Update: {
           created_at?: string
-          firm_id?: string
           id?: string
           matter_id?: string
           user_id?: string
@@ -946,16 +594,15 @@ export type Database = {
         Row: {
           created_at: string
           created_by: string | null
-          firm_id: string
           id: string
           matter_id: string
           reason: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
-          firm_id?: string
           id?: string
           matter_id: string
           reason?: string | null
@@ -964,7 +611,6 @@ export type Database = {
         Update: {
           created_at?: string
           created_by?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string
           reason?: string | null
@@ -997,7 +643,6 @@ export type Database = {
           date_closed: string | null
           date_opened: string
           description: string | null
-          firm_id: string
           id: string
           matter_number: string | null
           opposing_counsel: string | null
@@ -1008,6 +653,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           case_number?: string | null
           client_id: string
@@ -1017,7 +663,6 @@ export type Database = {
           date_closed?: string | null
           date_opened?: string
           description?: string | null
-          firm_id?: string
           id?: string
           matter_number?: string | null
           opposing_counsel?: string | null
@@ -1037,7 +682,6 @@ export type Database = {
           date_closed?: string | null
           date_opened?: string
           description?: string | null
-          firm_id?: string
           id?: string
           matter_number?: string | null
           opposing_counsel?: string | null
@@ -1070,15 +714,14 @@ export type Database = {
           author_id: string | null
           body: string
           created_at: string
-          firm_id: string
           id: string
           matter_id: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body: string
           created_at?: string
-          firm_id?: string
           id?: string
           matter_id: string
         }
@@ -1086,7 +729,6 @@ export type Database = {
           author_id?: string | null
           body?: string
           created_at?: string
-          firm_id?: string
           id?: string
           matter_id?: string
         }
@@ -1113,6 +755,7 @@ export type Database = {
           notification_key: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           dismissed_at?: string
           notification_key: string
@@ -1127,73 +770,44 @@ export type Database = {
       }
       notification_preferences: {
         Row: {
-          announcements: boolean
-          email_announcements: boolean
           email_new_inquiries: boolean
-          email_tasks_assigned: boolean
           email_tasks_due_today: boolean
           email_unconfirmed_deadlines: boolean
-          email_upcoming_hearings: boolean
           new_inquiries: boolean
-          tasks_assigned: boolean
           tasks_due_today: boolean
           unconfirmed_deadlines: boolean
-          upcoming_hearings: boolean
           updated_at: string
           user_id: string
-          whatsapp_announcements: boolean
           whatsapp_new_inquiries: boolean
-          whatsapp_number: string | null
-          whatsapp_tasks_assigned: boolean
           whatsapp_tasks_due_today: boolean
           whatsapp_unconfirmed_deadlines: boolean
-          whatsapp_upcoming_hearings: boolean
         }
+        ComputedFields: never
         Insert: {
-          announcements?: boolean
-          email_announcements?: boolean
           email_new_inquiries?: boolean
-          email_tasks_assigned?: boolean
           email_tasks_due_today?: boolean
           email_unconfirmed_deadlines?: boolean
-          email_upcoming_hearings?: boolean
           new_inquiries?: boolean
-          tasks_assigned?: boolean
           tasks_due_today?: boolean
           unconfirmed_deadlines?: boolean
-          upcoming_hearings?: boolean
           updated_at?: string
           user_id: string
-          whatsapp_announcements?: boolean
           whatsapp_new_inquiries?: boolean
-          whatsapp_number?: string | null
-          whatsapp_tasks_assigned?: boolean
           whatsapp_tasks_due_today?: boolean
           whatsapp_unconfirmed_deadlines?: boolean
-          whatsapp_upcoming_hearings?: boolean
         }
         Update: {
-          announcements?: boolean
-          email_announcements?: boolean
           email_new_inquiries?: boolean
-          email_tasks_assigned?: boolean
           email_tasks_due_today?: boolean
           email_unconfirmed_deadlines?: boolean
-          email_upcoming_hearings?: boolean
           new_inquiries?: boolean
-          tasks_assigned?: boolean
           tasks_due_today?: boolean
           unconfirmed_deadlines?: boolean
-          upcoming_hearings?: boolean
           updated_at?: string
           user_id?: string
-          whatsapp_announcements?: boolean
           whatsapp_new_inquiries?: boolean
-          whatsapp_number?: string | null
-          whatsapp_tasks_assigned?: boolean
           whatsapp_tasks_due_today?: boolean
           whatsapp_unconfirmed_deadlines?: boolean
-          whatsapp_upcoming_hearings?: boolean
         }
         Relationships: [
           {
@@ -1209,31 +823,23 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
-          firm_id: string | null
           full_name: string
           id: string
-          onboarded_at: string | null
-          phone: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
-          firm_id?: string | null
           full_name?: string
           id: string
-          onboarded_at?: string | null
-          phone?: string | null
           title?: string | null
         }
         Update: {
           created_at?: string
           email?: string | null
-          firm_id?: string | null
           full_name?: string
           id?: string
-          onboarded_at?: string | null
-          phone?: string | null
           title?: string | null
         }
         Relationships: []
@@ -1242,7 +848,6 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
-          firm_id: string
           id: string
           matter_id: string
           name: string
@@ -1250,10 +855,10 @@ export type Database = {
           phone: string | null
           role: Database["public"]["Enums"]["party_role"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
-          firm_id?: string
           id?: string
           matter_id: string
           name: string
@@ -1264,7 +869,6 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string
           name?: string
@@ -1289,20 +893,19 @@ export type Database = {
           created_by: string | null
           description: string | null
           due_date: string | null
-          firm_id: string
           id: string
           matter_id: string | null
           priority: Database["public"]["Enums"]["task_priority"]
           status: Database["public"]["Enums"]["task_status"]
           title: string
         }
+        ComputedFields: never
         Insert: {
           assignee_id?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
           due_date?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string | null
           priority?: Database["public"]["Enums"]["task_priority"]
@@ -1315,7 +918,6 @@ export type Database = {
           created_by?: string | null
           description?: string | null
           due_date?: string | null
-          firm_id?: string
           id?: string
           matter_id?: string | null
           priority?: Database["public"]["Enums"]["task_priority"]
@@ -1345,19 +947,18 @@ export type Database = {
           accepted_user_id: string | null
           created_at: string
           email: string
-          firm_id: string
           full_name: string | null
           id: string
           invited_by: string | null
           revoked_at: string | null
           role: Database["public"]["Enums"]["app_role"]
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           accepted_user_id?: string | null
           created_at?: string
           email: string
-          firm_id?: string
           full_name?: string | null
           id?: string
           invited_by?: string | null
@@ -1369,7 +970,6 @@ export type Database = {
           accepted_user_id?: string | null
           created_at?: string
           email?: string
-          firm_id?: string
           full_name?: string | null
           id?: string
           invited_by?: string | null
@@ -1399,7 +999,6 @@ export type Database = {
           created_at: string
           description: string
           entry_date: string
-          firm_id: string
           hourly_rate: number
           hours: number
           id: string
@@ -1407,12 +1006,12 @@ export type Database = {
           matter_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           billable?: boolean
           created_at?: string
           description: string
           entry_date?: string
-          firm_id?: string
           hourly_rate?: number
           hours: number
           id?: string
@@ -1425,7 +1024,6 @@ export type Database = {
           created_at?: string
           description?: string
           entry_date?: string
-          firm_id?: string
           hourly_rate?: number
           hours?: number
           id?: string
@@ -1463,6 +1061,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1480,78 +1079,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      complete_onboarding: {
-        Args: { _firm?: Json; _full_name: string; _phone: string; _title: string }
-        Returns: undefined
-      }
-      platform_invite_owner: {
-        Args: { _email: string; _firm_id: string; _full_name: string }
-        Returns: string
-      }
-      platform_create_firm: {
-        Args: {
-          _billing_cycle: string
-          _billing_email: string
-          _name: string
-          _plan_id: string | null
-          _slug: string
-          _trial_days: number
-        }
-        Returns: string
-      }
-      platform_next_invoice_number: { Args: never; Returns: string }
-      platform_firm_overview: {
-        Args: never
-        Returns: {
-          amount_due: number
-          billing_cycle: string
-          billing_email: string | null
-          created_at: string
-          currency: string
-          id: string
-          last_active: string | null
-          matters: number
-          members: number
-          name: string
-          next_billing_date: string | null
-          notes: string | null
-          overdue: number
-          owner_email: string | null
-          plan_id: string | null
-          plan_name: string | null
-          price: number | null
-          seats_used: number
-          slug: string
-          status: string
-          trial_ends_at: string | null
-          user_limit: number | null
-        }[]
-      }
-      my_firm: {
-        Args: never
-        Returns: {
-          billing_cycle: string
-          currency: string
-          id: string
-          name: string
-          next_billing_date: string | null
-          plan_name: string | null
-          price: number | null
-          seats_used: number
-          slug: string
-          status: string
-          trial_ends_at: string | null
-          user_limit: number | null
-        }[]
-      }
-      current_firm_id: { Args: never; Returns: string }
-      revoke_invitation: { Args: { _id: string }; Returns: undefined }
-      can_link_invitee: { Args: { _email: string; _firm_id: string }; Returns: boolean }
-      account_by_email: {
-        Args: { _email: string }
-        Returns: { confirmed: boolean; firm_id: string | null; id: string }[]
-      }
-      user_firm_id: { Args: { _user_id: string }; Returns: string }
       accept_inquiry: {
         Args: {
           _existing_client_id?: string
@@ -1561,22 +1088,6 @@ export type Database = {
         Returns: {
           client_id: string
           matter_id: string
-        }[]
-      }
-      calendar_events_for_user: {
-        Args: { _user_id: string }
-        Returns: {
-          created_at: string
-          description: string | null
-          ends_at: string | null
-          id: string
-          inquiry_id: string | null
-          location: string | null
-          matter_id: string | null
-          owner_id: string | null
-          starts_at: string
-          title: string
-          type: string
         }[]
       }
       calendar_feed: {
@@ -1597,7 +1108,7 @@ export type Database = {
       can_access_matter: { Args: { _matter_id: string }; Returns: boolean }
       can_read_document_file: { Args: { _path: string }; Returns: boolean }
       client_directory: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           name: string
@@ -1645,7 +1156,7 @@ export type Database = {
       is_internal: { Args: { _user_id: string }; Returns: boolean }
       is_lawyerish: { Args: { _user_id: string }; Returns: boolean }
       matter_directory: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           client_name: string
           date_opened: string
@@ -1657,23 +1168,7 @@ export type Database = {
           title: string
         }[]
       }
-      my_calendar_connections: {
-        Args: never
-        Returns: {
-          account_email: string | null
-          created_at: string
-          last_error: string | null
-          last_synced_at: string | null
-          provider: string
-        }[]
-      }
-      next_invoice_number: { Args: never; Returns: string }
-      public_firm_profile: {
-        Args: { _slug?: string }
-        Returns: { firm_name: string | null; logo_path: string | null; slug: string }[]
-      }
-      refresh_demo_data: { Args: never; Returns: undefined }
-      seed_demo_firm_profile: { Args: never; Returns: undefined }
+      next_invoice_number: { Args: Record<PropertyKey, never>; Returns: string }
       remove_team_member: { Args: { _user_id: string }; Returns: undefined }
       set_user_role: {
         Args: {
@@ -1686,7 +1181,6 @@ export type Database = {
         Args: {
           _area: Database["public"]["Enums"]["practice_area"]
           _email: string
-          _firm?: string
           _ip_hash?: string
           _name: string
           _opposing: string
